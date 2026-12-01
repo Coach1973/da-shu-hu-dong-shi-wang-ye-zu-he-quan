@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>大樹互動式網頁組合拳</title>
+<style>
+:root{
+  --bg:#FFF9F2; --surface:#FFFFFF; --surface2:#FFF1E6;
+  --ink:#1E1B18; --ink2:#5C554E; --line:#EADFD2;
+  --red:#C8102E; --red-dark:#9E0C24; --red-soft:#FDECEC;
+  --gold:#E8A317; --gold-soft:#FFF4D6;
+  --teal:#0E7C6B; --teal-soft:#E0F3EE;
+  --blue:#1D5FBF; --blue-soft:#E4EDFB;
+  --shadow:0 10px 30px rgba(60,30,10,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17130F; --surface:#221C17; --surface2:#2A221B;
+    --ink:#F5EFE8; --ink2:#B9AEA3; --line:#3A312A;
+    --red:#F04A63; --red-dark:#F04A63; --red-soft:#3A1E24;
+    --gold:#F2BE4A; --gold-soft:#3A2F16;
+    --teal:#3EC9AE; --teal-soft:#17332E;
+    --blue:#7FAEF0; --blue-soft:#1C2A42;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,[role="button"],input,select{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--surface2),var(--bg));border-bottom:1px solid var(--line)}
+.hero-inner{padding:44px 0 30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(34px,6.4vw,58px);line-height:1.15;margin:16px 0 10px;font-weight:900;letter-spacing:.01em;text-wrap:balance}
+.hero h1 .accent{color:var(--red)}
+.hero p.lead{font-size:clamp(16px,2.4vw,20px);color:var(--ink2);max-width:640px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:132px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink2);font-weight:700}
+.hero-note{margin-top:16px;font-size:14px;color:var(--ink2)}
+/* ---------- Featured calculator ---------- */
+.featured{margin:28px 0 8px;background:var(--red);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(200,16,46,.28)}
+.featured::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.featured .tag{display:inline-block;background:#fff;color:var(--red-dark);font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px;letter-spacing:.05em}
+.featured h2{font-size:clamp(26px,4.4vw,38px);margin:12px 0 6px;line-height:1.25;font-weight:900}
+.featured p{margin:0 0 16px;font-size:16px;max-width:620px;color:#FFE9EC}
+.featured .menus{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.featured .menu{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;font-size:15px}
+.featured .menu b{display:block;font-size:16px}
+.featured a.cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red-dark);font-weight:900;font-size:18px;text-decoration:none;padding:14px 26px;border-radius:999px;min-height:52px;position:relative;z-index:1}
+.featured a.cta:active{transform:scale(.98)}
+/* ---------- Filters ---------- */
+.filters{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:18px}
+.filters .row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count-line{font-size:14px;color:var(--ink2);margin-top:8px;font-weight:700}
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:8px 0 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);text-decoration:none;transition:transform .18s ease,border-color .18s ease;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.card .num{position:absolute;top:16px;right:18px;font-size:13px;font-weight:900;color:var(--ink2);letter-spacing:.08em}
+.card .cat{display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.cat-recruit{background:var(--red-soft);color:var(--red-dark)}
+.cat-train{background:var(--blue-soft);color:var(--blue)}
+.cat-live{background:var(--gold-soft);color:#8A5E00}
+@media (prefers-color-scheme: dark){.cat-live{color:var(--gold)}}
+.cat-tool{background:var(--teal-soft);color:var(--teal)}
+.card h3{font-size:21px;line-height:1.35;margin:0;padding-right:36px;font-weight:900}
+.card p{margin:0;color:var(--ink2);font-size:15px;flex:1}
+.card .tech{font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+.card .go{display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--red);font-size:16px}
+.card .go .arrow{transition:transform .18s ease}
+.card:hover .go .arrow{transform:translateX(4px)}
+.card[hidden]{display:none}
+/* ---------- How to use / footer ---------- */
+.howto{margin:34px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.howto h2{margin:0 0 8px;font-size:22px}
+.howto ol{margin:0;padding-left:22px;color:var(--ink2);font-size:15.5px}
+.howto li{margin:4px 0}
+footer{padding:26px 0 90px;color:var(--ink2);font-size:14px;text-align:center}
+footer .ball{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gold);vertical-align:-2px;margin-right:6px}
+/* ---------- Dot nav ---------- */
+.dotnav{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:30}
+.dotnav a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.dotnav a i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block;transition:all .2s}
+.dotnav a.active i{background:var(--red);width:15px;height:15px}
+@media (max-width:640px){.dotnav{display:none}.grid{grid-template-columns:1fr}.featured{padding:22px 18px}}
+/* ---------- Rise animation ---------- */
+.rise{opacity:0;transform:translateY(18px)}
+.rise.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none}
+  .card,.card:hover{transition:none;transform:none}
+}
+#topBtn{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:var(--shadow);cursor:pointer;display:none;z-index:30}
+#topBtn.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="kicker">🥊 大樹教練 · 現場帶培訓專用</span>
+    <h1>大樹互動式網頁<span class="accent">組合拳</span></h1>
+    <p class="lead">教練最常用的互動式網頁，全都收在這一頁。現場要開哪一頁，點一下就開，不用再一個一個找連結。</p>
+    <div class="stats" aria-label="組合拳總覽">
+      <div class="stat"><b data-count="10">0</b><span>互動式網頁</span></div>
+      <div class="stat"><b data-count="2">0</b><span>計算機（選單 A／B）</span></div>
+      <div class="stat"><b data-count="4">0</b><span>使用情境分類</span></div>
+    </div>
+    <p class="hero-note">用法：先用下方分類篩選找頁面，點卡片就會在新分頁打開原頁面。想加一頁、拿掉一頁，跟教練說一聲就能增減。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ★ 主打：計算機（選單 A + B） -->
+  <section class="featured rise" id="calc" aria-label="BNI 引薦計算機">
+    <span class="tag">★ 主打工具 · 先開這台</span>
+    <h2>BNI 引薦計算機</h2>
+    <p>填三個數字，馬上算出每週要做幾次一對一；切到選單 B，還能幫整個分會算出每週要邀請幾位來賓。現場帶夥伴一起算，目標立刻變成行動數字。</p>
+    <div class="menus">
+      <div class="menu"><b>選單 A</b>2027 個人目標與收入換算</div>
+      <div class="menu"><b>選單 B</b>真海盛分會目標設定</div>
+    </div>
+    <a class="cta" href="https://event.bymyway.com/curated/bni-yin-jian-ji-suan-ji/" target="_blank" rel="noopener">打開計算機 <span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- 篩選 -->
+  <div class="filters" id="list">
+    <div class="row" role="group" aria-label="依情境篩選">
+      <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="recruit" aria-pressed="false">組隊招募</button>
+      <button class="chip" data-filter="train" aria-pressed="false">培訓教材</button>
+      <button class="chip" data-filter="live" aria-pressed="false">現場互動</button>
+      <button class="chip" data-filter="tool" aria-pressed="false">工具特效</button>
+    </div>
+    <p class="count-line" id="countLine">目前顯示 10 頁</p>
+  </div>
+
+  <!-- 卡片清單：要增減頁面，改下面 JS 的 PAGES 陣列即可 -->
+  <div class="grid" id="grid"></div>
+
+  <section class="howto rise" id="howto">
+    <h2>現場帶培訓，這樣開場最順</h2>
+    <ol>
+      <li><b>先算數字：</b>開最上面的計算機，帶夥伴算出自己的每週一對一次數，目標先落地。</li>
+      <li><b>再講觀念：</b>依今天主題挑一頁——邀約用「邀約超能力」，接待用「你的假設對了嗎？」，時間觀念用「時間的秘密」。</li>
+      <li><b>最後組隊：</b>用「從 A 到 B」或「三缺」頁面收尾，讓夥伴自己說出想加入的理由。</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <p><span class="ball" aria-hidden="true"></span>大樹教練互動式網頁組合拳 · 頁面清單可隨時增減</p>
+  <p>本網頁由 Muse AI 製作</p>
+</footer>
+
+<nav class="dotnav" aria-label="段落導覽">
+  <a href="#top" data-sec="top" aria-label="回到頂部"><i></i></a>
+  <a href="#calc" data-sec="calc" aria-label="計算機"><i></i></a>
+  <a href="#list" data-sec="list" aria-label="網頁清單"><i></i></a>
+  <a href="#howto" data-sec="howto" aria-label="使用方式"><i></i></a>
+</nav>
+<button id="topBtn" aria-label="回到頂端">↑</button>
+
+<script>
+/* ============================================================
+   ★ 組合拳清單 ★
+   要加一頁：在下面多加一筆 { } 就好。
+   要拿掉一頁：把那一筆刪掉就好。
+   cat 可選：recruit 組隊招募 / train 培訓教材 / live 現場互動 / tool 工具特效
+   ============================================================ */
+var PAGES = [
+  { n:"01", cat:"tool",    title:"反向技能書特效示範", desc:"反向技能書裡的網頁特效，全部做成真的會動的示範牆，想用哪一招直接指給 AI 看。", tech:"捲軸控制影片・數字跳動・粒子波浪・3D 小島", url:"https://event.bymyway.com/curated/rs-demo/" },
+  { n:"02", cat:"live",    title:"創作者卡關票選", desc:"現場票選創作者「最卡的事」，手機投票、大螢幕即時統計，另有 7 段 AI 現場示範。", tech:"即時票選・自訂選項・排行榜跳動", url:"https://event.bymyway.com/curated/creator-survey/" },
+  { n:"03", cat:"train",   title:"邀約超能力・全方位人才邀約心法", desc:"三大剛需、八大抗拒拆招、48 小時回訪 SOP，把「推銷」變成「送好消息」。", tech:"命運輪盤翻牌・問卷勾選互動・話術卡", url:"https://event.bymyway.com/curated/invite-superpower/" },
+  { n:"04", cat:"train",   title:"時間的秘密・互動工作坊", desc:"時間無法管理，只能分配。用滑桿分完 24 小時，再看客戶流失與三個時間悖論。", tech:"滑桿分配時間・客戶池小遊戲・翻卡・承諾卡", url:"https://event.bymyway.com/curated/time-secret/" },
+  { n:"05", cat:"live",    title:"領導力培訓 — 中正大學社團幹部專場", desc:"給大學社團幹部的領導力課：不用舉手、不用寫名字，問題直接丟上提問牆。", tech:"匿名提問牆・按讚排序・議題預備區・回饋牆", url:"https://event.bymyway.com/ccu/" },
+  { n:"06", cat:"train",   title:"你的假設對了嗎？BNI 來賓接待培訓", desc:"假設前提決定行為，行為決定結果。接待來賓前，先檢查自己是不是先替對方下了結論。", tech:"開關連動・翻牌卡・計時演練・小測驗", url:"https://event.bymyway.com/curated/bni-gusest/" },
+  { n:"07", cat:"train",   title:"BNI 冷卻期標準話術 SOP", desc:"離會冷卻期的規範與標準話術手冊，附可以直接複製貼到 LINE 的回覆範本。", tech:"冷卻期計算器・小測驗・話術產生器", url:"https://event.bymyway.com/curated/business-bni/" },
+  { n:"08", cat:"recruit", title:"從 A 到 B：過橋任務", desc:"八關闖關式互動，帶企業主從現在的 A 點，一關一關走到理想的 B 點。", tech:"翻牌卡・搭橋小遊戲・180 天路線圖", url:"https://event.bymyway.com/curated/a-to-b/" },
+  { n:"09", cat:"recruit", title:"這是一場信任的遊戲：遊戲說明書", desc:"BNI 入會訪談的故事卡牌版：一張卡一條規則，讀完自動生成你的入會訪談書。", tech:"故事卡牌・教練錄音・自動生成訪談書", url:"https://event.bymyway.com/curated/bni-story/" },
+  { n:"10", cat:"recruit", title:"全世界最優秀的團隊計畫", desc:"做生意最缺的三樣——客戶、人才、資金（伯樂），這一頁告訴你去哪裡一次找齊。", tech:"數字跳動・見證故事・四步入座流程", url:"https://event.bymyway.com/curated/three-lacks/" }
+];
+var CATNAME = { recruit:"組隊招募", train:"培訓教材", live:"現場互動", tool:"工具特效" };
+
+/* ---- 產生卡片 ---- */
+var grid = document.getElementById('grid');
+PAGES.forEach(function(p){
+  var a = document.createElement('a');
+  a.className = 'card';
+  a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('data-cat', p.cat);
+  a.innerHTML =
+    '<span class="num">No.' + p.n + '</span>' +
+    '<span class="cat cat-' + p.cat + '">' + CATNAME[p.cat] + '</span>' +
+    '<h3></h3><p></p>' +
+    '<div class="tech">手法：' + p.tech + '</div>' +
+    '<span class="go">打開這一頁 <span class="arrow" aria-hidden="true">→</span></span>';
+  a.querySelector('h3').textContent = p.title;
+  a.querySelector('p').textContent = p.desc;
+  grid.appendChild(a);
+});
+
+/* ---- 篩選（選擇會記在網址 #cat= 後面，轉傳打開就是同一個篩選） ---- */
+var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var countLine = document.getElementById('countLine');
+function applyFilter(f){
+  var shown = 0;
+  Array.prototype.forEach.call(grid.children, function(card){
+    var ok = (f === 'all' || card.getAttribute('data-cat') === f);
+    card.hidden = !ok; if (ok) shown++;
+  });
+  chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === f ? 'true' : 'false'); });
+  countLine.textContent = '目前顯示 ' + shown + ' 頁' + (f === 'all' ? '' : '（' + CATNAME[f] + '）');
+  try { history.replaceState(null, '', f === 'all' ? '#list' : '#cat=' + f); } catch(e){}
+}
+chips.forEach(function(c){
+  c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-filter')); });
+});
+var m = (location.hash || '').match(/cat=(recruit|train|live|tool)/);
+if (m) applyFilter(m[1]);
+
+/* ---- 數字跳動（進到畫面才跳，前快後慢） ---- */
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  var target = parseInt(el.getAttribute('data-count'), 10);
+  if (reduced) { el.textContent = target; return; }
+  var t0 = null, dur = 1100;
+  function step(ts){
+    if (!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---- 文字／卡片升起 ---- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting) {
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+      if (en.target.hasAttribute('data-count')) countUp(en.target);
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
+document.querySelectorAll('[data-count]').forEach(function(el){ io.observe(el); });
+/* 保底：1.5 秒後全部顯示，避免任何情況下出現空白 */
+setTimeout(function(){
+  document.querySelectorAll('.rise:not(.in)').forEach(function(el){ el.classList.add('in'); });
+  document.querySelectorAll('[data-count]').forEach(countUp);
+}, 1500);
+
+/* ---- 段落導覽點 + 回到頂端 ---- */
+var secs = ['top','calc','list','howto'];
+var dots = document.querySelectorAll('.dotnav a');
+var secIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting) {
+      dots.forEach(function(d){ d.classList.toggle('active', d.getAttribute('data-sec') === en.target.id); });
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+secs.forEach(function(id){ var el = document.getElementById(id); if (el) secIO.observe(el); });
+var topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', function(){ topBtn.classList.toggle('show', window.scrollY > 600); }, { passive:true });
+topBtn.addEventListener('click', function(){ window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }); });
+</script>
+</body>
+</html>
